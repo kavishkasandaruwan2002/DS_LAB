@@ -1,0 +1,63 @@
+package bookservice;
+
+import java.util.List;
+
+import javax.ws.rs.DELETE;
+import javax.ws.rs.GET;
+import javax.ws.rs.NotFoundException;
+import javax.ws.rs.POST;
+import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
+import javax.ws.rs.Produces;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+
+@Path("/books")
+public class BookService {
+	List<Book> books;
+
+	public BookService() {
+		books = Books.getBooks();
+	}
+
+	@GET
+	@Produces(MediaType.APPLICATION_JSON)
+	public List<Book> getBooks() {
+		return books;
+	}
+
+	@Path("{id}")
+	@GET
+	@Produces(MediaType.APPLICATION_JSON)
+	public Book getBook(@PathParam("id") int id) {
+		for (Book b : books) {
+			if (b.getId() == id)
+				return b;
+		}
+		throw new NotFoundException();
+	}
+
+	// delete book
+	@Path("{id}")
+	@DELETE
+	@Produces(MediaType.TEXT_PLAIN)
+	public String deleteBook(@PathParam("id") int id) {
+		boolean removed = Books.removeBook(id);
+
+		if (removed) {
+			return "Book deleted successfully";
+		} else {
+			throw new NotFoundException();
+		}
+	}
+
+	// add book
+	@POST
+	@Consumes(MediaType.APPLICATION_JSON)
+	@Produces(MediaType.TEXT_PLAIN)
+	public String addBook(Book book) {
+		Books.addBook(book);
+		return "Book added successfully";
+	}
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Book Service Client</title>
+</head>
+<body>
+
+<h1>Books Client</h1>
+
+<h2>Search Book</h2>
+<label>Book Id :</label>
+<input type="text" id="id">
+<button onclick="getDetails()">Search</button>
+
+<p>Title: <span id="title"></span></p>
+<p>Price: <span id="price"></span></p>
+
+<hr>
+
+<h2>All Books</h2>
+<button onclick="loadBooks()">Load Books</button>
+<ul id="bookList"></ul>
+
+<hr>
+
+<h2>Add New Book</h2>
+Id: <input type="number" id="bookId"><br><br>
+Title: <input type="text" id="bookTitle"><br><br>
+Price: <input type="number" id="bookPrice"><br><br>
+
+<button onclick="addBook()">Add Book</button>
+
+<hr>
+
+<h2>Delete Book</h2>
+Book Id: <input type="number" id="deleteId"><br><br>
+
+<button onclick="deleteBook()">Delete Book</button>
+
+<p id="message"></p>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="book.js"></script>
+
+</body>
+</html>

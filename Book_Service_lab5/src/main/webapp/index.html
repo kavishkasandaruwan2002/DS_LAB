@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Book client</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+        <script src="book.js"></script>
+    </head>
+    <body>
+    	<h2>Books Client</h2>
+
+ 	<h3> Get Book Details</h3>
+ 	Book Id: <input type="text" id="id" /> 
+	<button onclick="getDetails()"> Search </button>
+	<p />
+	<div id="title"></div>
+	<p />
+	<div id="price"></div>
+	
+	<hr/>
+	
+	<!-- add book -->
+	<h3>Add Book</h3>
+	ID: <input type="text" id="newId" /> <br> <br>
+	Title: <input type="text" id="newTitle" /> <br> <br>
+	Price: <input type="text" id="newPrice" /> <br> <br>
+	<button onclick="addBook()"> Add Book</button>
+	<p />
+    <div id="addResult"></div>
+    
+    <hr/>
+    
+    <!-- delete book -->
+    <h3>Delete Book</h3>
+    Book ID: <input type="text" id="deleteId"/>
+    <button onclick="deleteBook()"> Delete Book </button>
+	<p/>
+	<div id="deleteResult"></div>
+    
+    </body>
+
+    
+</html>
